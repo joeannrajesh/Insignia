@@ -7,7 +7,7 @@ export const site = {
   url: "https://insigniaonline.in",
   phone: "+91 7511134447",
   phoneHref: "tel:+917511134447",
-  whatsapp: "https://wa.me/917511134447?text=Hello%20Insignia%2C%20I%20would%20like%20to%20discuss%20a%20CCTV%20and%20security%20project.",
+  whatsapp: "https://wa.me/917511134447?text=Hello%20Insignia%2C%20I%20would%20like%20to%20discuss%20an%20IT%20infrastructure%20or%20ELV%20project.",
   email: "sales@insigniaonline.in",
   emailHref: "mailto:sales@insigniaonline.in",
   founded: 2016,

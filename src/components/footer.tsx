@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { site, navLinks } from "@/lib/site";
+import { site, navLinks, services } from "@/lib/site";
 import { Phone, Mail, MapPin, ArrowUpRight, MessageCircle } from "lucide-react";
 import { Reveal } from "@/components/motion";
 
@@ -28,7 +28,8 @@ export default function Footer() {
               </div>
               <p className="mt-5 text-sm leading-relaxed text-[var(--muted)]">
                 IT infrastructure, security, and ELV turnkey solutions for banks,
-                enterprises, hospitals, and institutions across India.
+                enterprises, hospitals, and institutions across Kerala, Karnataka,
+                and Tamil Nadu.
               </p>
               <p className="mt-4 font-mono text-[11px] uppercase tracking-wider text-[var(--muted)]">
                 Established 2016 · Kochi, Kerala
@@ -62,9 +63,9 @@ export default function Footer() {
             <div>
               <h4 className="font-mono text-xs uppercase tracking-[0.22em] text-[var(--muted)]">Services</h4>
               <ul className="mt-5 space-y-3">
-                {["Surveillance & CCTV", "Fire Detection & Suppression", "Access Control & Biometrics", "IT Infrastructure & Networking", "Intelligent ATM Monitoring", "Intrusion & Burglar Alarms", "Communication Systems", "Building Management & Automation"].map((s) => (
-                  <li key={s}>
-                    <Link href="/services" className="text-sm text-[var(--muted)] transition-colors hover:text-[var(--text)]">{s}</Link>
+                {services.map((s) => (
+                  <li key={s.slug}>
+                    <Link href={`/services/${s.slug}`} className="text-sm text-[var(--muted)] transition-colors hover:text-[var(--text)]">{s.title}</Link>
                   </li>
                 ))}
               </ul>
@@ -111,7 +112,10 @@ export default function Footer() {
 
           <div className="mt-16 flex flex-col items-start justify-between gap-4 border-t border-[var(--line)] pt-8 md:flex-row md:items-center">
             <p className="text-xs text-[var(--muted)]">© {new Date().getFullYear()} Insignia Inventive Solutions. All rights reserved.</p>
-            <p className="font-mono text-xs text-[var(--muted)]">IT Infrastructure · ELV · Security · Networking</p>
+            <div className="flex flex-wrap items-center gap-4">
+              <Link href="/privacy" className="text-xs text-[var(--muted)] hover:text-[var(--text)]">Privacy Policy</Link>
+              <p className="font-mono text-xs text-[var(--muted)]">IT Infrastructure · ELV · Security · Networking</p>
+            </div>
           </div>
         </div>
       </Reveal>

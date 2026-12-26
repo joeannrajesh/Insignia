@@ -32,7 +32,7 @@ export function AboutView() {
             <span className="text-[var(--accent)]">behind the scenes.</span>
           </>
         }
-        description="Insignia Inventive Solutions is a trusted IT infrastructure and ELV solutions provider in India. We design, install, and maintain security, networking, and automation systems for mission-critical environments."
+        description="Insignia Inventive Solutions is a trusted IT infrastructure and ELV solutions provider based in Kochi, Kerala. We design, install, and maintain security, networking, and automation systems for mission-critical environments."
         primaryCta={{ label: "Request a Consultation", href: "/contact" }}
         secondaryCta={{ label: "View services", href: "/services" }}
       />

@@ -64,16 +64,16 @@ export function ServicesView() {
                 </ul>
                 <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-[var(--line)] pt-5">
                   <Link
-                    href={`/contact?service=${encodeURIComponent(s.title)}`}
-                    className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--accent)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)] rounded-sm"
+                    href={`/services/${s.slug}`}
+                    className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--primary)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-white rounded-sm"
                   >
-                    Get a quote for this <ArrowRight size={14} />
+                    View service details <ArrowRight size={14} />
                   </Link>
                   <Link
-                    href="/case-studies"
+                    href={`/contact?service=${encodeURIComponent(s.title)}`}
                     className="inline-flex items-center gap-1.5 text-sm text-[var(--muted)] transition-colors hover:text-[var(--text)]"
                   >
-                    Related case studies <ArrowRight size={14} />
+                    Get a quote <ArrowRight size={14} />
                   </Link>
                 </div>
               </motion.article>

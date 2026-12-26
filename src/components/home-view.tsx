@@ -44,7 +44,7 @@ export function HomeView() {
             <p className="body-lg mt-7 max-w-2xl">
               Insignia Inventive Solutions designs, installs, and maintains IT
               infrastructure and ELV systems for banks, enterprises, hospitals,
-              and institutions across India. From CCTV to fire safety to
+              and institutions across Kerala, Karnataka, and Tamil Nadu. From CCTV to fire safety to
               intelligent ATM monitoring — we make your critical systems work
               together.
             </p>
@@ -124,7 +124,7 @@ export function HomeView() {
             {services.map((s, i) => (
               <motion.div key={s.slug} variants={staggerItem} custom={i}>
                 <HoverLift>
-                  <Link href={`/services#${s.slug}`} className="card-premium group block p-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-white">
+                  <Link href={`/services/${s.slug}`} className="card-premium group block p-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-white">
                     <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[var(--primary-soft)] to-[var(--accent-soft)] text-[var(--primary)] transition-transform duration-300 group-hover:scale-110">
                       <Icon name={s.icon} size={22} />
                     </div>
