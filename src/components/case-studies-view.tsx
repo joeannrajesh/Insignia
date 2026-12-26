@@ -9,15 +9,16 @@ import { Stagger, staggerItem } from "@/components/motion";
 
 const serviceSlugMap: Record<string, string> = {
   "Intelligent ATM Monitoring": "atm-monitoring",
-  "Surveillance & CCTV": "surveillance",
+  "Surveillance & CCTV": "cctv",
+  "CCTV & Surveillance": "cctv",
   "IT Infrastructure & Networking": "networking",
   "IT Infrastructure": "networking",
   "Access Control": "access-control",
   "Access Control & Biometrics": "access-control",
   "Communication Systems": "communication",
   "Fire Detection & Suppression": "fire-safety",
-  "BMS & Automation": "bms-automation",
-  "Building Management & Automation": "bms-automation",
+  "BMS & Automation": "building-automation",
+  "Building Management & Automation": "building-automation",
 };
 
 export function CaseStudiesView() {
@@ -50,6 +51,9 @@ export function CaseStudiesView() {
                     <span className="font-mono text-xs uppercase tracking-[0.18em] text-[var(--accent)]">
                       {c.sector}
                     </span>
+                    <span className="ml-3 font-mono text-xs uppercase tracking-[0.18em] text-[var(--muted)]">
+                      {c.location}
+                    </span>
                     <h2 className="mt-3 font-display text-2xl tracking-wide text-[var(--text)] md:text-3xl">
                       {c.title}
                     </h2>
@@ -59,7 +63,7 @@ export function CaseStudiesView() {
                   </div>
                 </div>
 
-                <div className="mt-8 grid gap-8 lg:grid-cols-3">
+                <div className="mt-8 grid gap-8 lg:grid-cols-2">
                   <div>
                     <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-[var(--muted)]">
                       Challenge
@@ -83,8 +87,24 @@ export function CaseStudiesView() {
                   </div>
                   <div>
                     <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-[var(--muted)]">
-                      Outcomes
+                      Scale
                     </h3>
+                    <p className="mt-3 text-sm leading-relaxed text-[var(--muted-strong)]">{c.scale}</p>
+                  </div>
+                </div>
+
+                <div className="mt-8 grid gap-8 lg:grid-cols-2">
+                  <div>
+                    <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-[var(--muted)]">
+                      Scale
+                    </h3>
+                    <p className="mt-3 text-sm leading-relaxed text-[var(--muted-strong)]">{c.scale}</p>
+                  </div>
+                  <div>
+                    <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-[var(--muted)]">
+                      Result
+                    </h3>
+                    <p className="mt-3 text-sm leading-relaxed text-[var(--muted-strong)]">{c.result}</p>
                     <ul className="mt-3 space-y-2">
                       {c.outcomes.map((o) => (
                         <li key={o} className="flex items-start gap-2.5 text-sm text-[var(--muted-strong)]">
@@ -100,7 +120,7 @@ export function CaseStudiesView() {
                   <span className="font-mono text-xs text-[var(--muted)]">Services used:</span>
                   {c.servicesUsed.map((s) => {
                     const slug = serviceSlugMap[s];
-                    const href = slug ? `/services#${slug}` : "/services";
+                    const href = slug ? `/services/${slug}` : "/services";
                     return (
                       <Link
                         key={s}

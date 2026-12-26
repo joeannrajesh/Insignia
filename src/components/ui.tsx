@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { ArrowRight } from "@/components/icons";
+import { TrackedLink } from "@/components/tracked-link";
 
 export function PageHero({
   eyebrow,
@@ -76,15 +76,16 @@ function ActionLink({
   external?: boolean;
 }) {
   const isExternal = external || href.startsWith("http") || href.startsWith("tel:") || href.startsWith("mailto:");
-  if (isExternal) {
-    const newTab = href.startsWith("http");
-    return (
-      <a href={href} className={className} target={newTab ? "_blank" : undefined} rel={newTab ? "noreferrer" : undefined}>
-        {children}
-      </a>
-    );
-  }
-  return <Link href={href} className={className}>{children}</Link>;
+  return (
+    <TrackedLink
+      href={href}
+      className={className}
+      target={isExternal && href.startsWith("http") ? "_blank" : undefined}
+      rel={isExternal && href.startsWith("http") ? "noopener noreferrer" : undefined}
+    >
+      {children}
+    </TrackedLink>
+  );
 }
 
 export function CtaBand({

@@ -7,6 +7,8 @@ import { PageHero } from "@/components/ui";
 import { Phone, Mail, MapPin, ArrowRight, CheckCircle2, ArrowUpRight } from "@/components/icons";
 import { motion } from "framer-motion";
 import { Reveal } from "@/components/motion";
+import { TrackedLink } from "@/components/tracked-link";
+import { trackEvent } from "@/lib/analytics";
 
 const serviceOptions = [
   "Surveillance & CCTV",
@@ -66,6 +68,7 @@ export function ContactView() {
       });
       const data = await res.json().catch(() => ({}));
       if (res.ok && data.ok) {
+        trackEvent("form_submit", { form: "contact", service: form.service || "general" });
         setStatus("success");
         return;
       }
@@ -77,6 +80,7 @@ export function ContactView() {
         const body = encodeURIComponent(
           `Name: ${form.name}\nCompany: ${form.company}\nEmail: ${form.email}\nPhone: ${form.phone}\nService interest: ${form.service}\nSite type: ${form.siteType}\nCameras/points (approx.): ${form.cameraCount}\n\nMessage:\n${form.message}`
         );
+        trackEvent("form_submit_fallback", { form: "contact", service: form.service || "general" });
         window.location.href = `mailto:${site.email}?subject=${subject}&body=${body}`;
         setStatus("success");
         return;
@@ -122,12 +126,12 @@ export function ContactView() {
                 </div>
                 <div>
                   <p className="font-mono text-xs uppercase tracking-wider text-[var(--muted)]">Phone / WhatsApp</p>
-                  <a href={site.phoneHref} className="mt-1 block text-base font-semibold text-[var(--text)] hover:text-[var(--accent)]">
+                  <TrackedLink href={site.phoneHref} className="mt-1 block text-base font-semibold text-[var(--text)] hover:text-[var(--accent)]">
                     {site.phone}
-                  </a>
-                  <a href={site.whatsapp} target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-1.5 text-sm text-[var(--accent)] hover:underline">
+                  </TrackedLink>
+                  <TrackedLink href={site.whatsapp} params={{ location: "contact" }} className="mt-2 inline-flex items-center gap-1.5 text-sm text-[var(--accent)] hover:underline">
                     Chat on WhatsApp <ArrowUpRight size={14} />
-                  </a>
+                  </TrackedLink>
                 </div>
               </div>
               <div className="card-premium flex items-start gap-4 p-5">

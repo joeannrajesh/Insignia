@@ -23,6 +23,7 @@ export default function Navbar() {
             width={36}
             height={36}
             className="h-9 w-9 rounded-md object-contain"
+            sizes="36px"
             priority
           />
           <span className="flex flex-col leading-none">
@@ -35,7 +36,7 @@ export default function Navbar() {
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-1 lg:flex">
+        <nav aria-label="Main navigation" className="hidden items-center gap-1 lg:flex">
           {navLinks.map((link) => {
             const active = pathname === link.href;
             return (
@@ -63,7 +64,9 @@ export default function Navbar() {
         <div className="flex items-center gap-2 lg:hidden">
           <button
             type="button"
-            aria-label="Toggle menu"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
             className="flex h-10 w-10 items-center justify-center rounded-md border border-[var(--line)] text-[var(--text)]"
             onClick={() => setOpen((v) => !v)}
           >
@@ -79,6 +82,7 @@ export default function Navbar() {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.2 }}
+            id="mobile-menu"
             className="overflow-hidden border-t border-[var(--line)] bg-white lg:hidden"
           >
             <div className="container-wrap flex flex-col gap-1 py-4">

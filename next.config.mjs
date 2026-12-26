@@ -4,6 +4,12 @@ const nextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
   },
+  async redirects() {
+    return [
+      { source: "/services/surveillance", destination: "/services/cctv", permanent: true },
+      { source: "/services/bms-automation", destination: "/services/building-automation", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {
@@ -21,8 +27,8 @@ const nextConfig = {
             key: "Content-Security-Policy",
             value:
               process.env.NODE_ENV === "development"
-                ? "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' ws:; frame-src https://www.google.com; object-src 'none'; base-uri 'self'; frame-ancestors 'self';"
-                : "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; frame-src https://www.google.com; object-src 'none'; base-uri 'self'; frame-ancestors 'self';",
+                ? "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' ws: https://vitals.vercel-insights.com; frame-src https://www.google.com; object-src 'none'; base-uri 'self'; frame-ancestors 'self';"
+                : "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://vitals.vercel-insights.com; frame-src https://www.google.com; object-src 'none'; base-uri 'self'; frame-ancestors 'self';",
           },
         ],
       },

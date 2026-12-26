@@ -1,4 +1,7 @@
+"use client";
+
 import { site } from "@/lib/site";
+import { trackEvent } from "@/lib/analytics";
 
 export default function WhatsAppFloat() {
   return (
@@ -7,6 +10,7 @@ export default function WhatsAppFloat() {
       target="_blank"
       rel="noreferrer"
       aria-label="Chat on WhatsApp"
+      onClick={() => trackEvent("whatsapp_click", { location: "float" })}
       className="fixed bottom-5 right-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition-transform hover:scale-105 active:scale-95"
     >
       <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true">

@@ -6,7 +6,7 @@ import Breadcrumbs from "@/components/breadcrumbs";
 import Footer from "@/components/footer";
 import ScrollProgress from "@/components/scroll-progress";
 import WhatsAppFloat from "@/components/whatsapp-float";
-import { ThemeProvider } from "@/components/theme-provider";
+import { Analytics } from "@vercel/analytics/react";
 import dynamic from "next/dynamic";
 const ThreeBackground = dynamic(() => import("@/components/three-background"), { ssr: false });
 
@@ -41,19 +41,6 @@ export const metadata: Metadata = {
     template: `%s | ${site.name}`,
   },
   description: site.description,
-  keywords: [
-    "IT infrastructure Kerala",
-    "ELV systems Kochi",
-    "CCTV installation Kerala",
-    "fire detection suppression Kerala",
-    "access control biometrics Kochi",
-    "networking cabling Kerala",
-    "ATM monitoring solutions",
-    "building management automation Kerala",
-    "turnkey ELV projects India",
-    "Insignia Inventive Solutions",
-  ],
-  alternates: { canonical: "/" },
   robots: {
     index: true,
     follow: true,
@@ -66,7 +53,7 @@ export const metadata: Metadata = {
     siteName: site.name,
     title: `${site.name} | ${site.tagline}`,
     description: site.description,
-    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Insignia Inventive Solutions" }],
+    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Insignia Inventive Solutions — CCTV, fire safety and ELV solutions in Kerala" }],
   },
   twitter: {
     card: "summary_large_image",
@@ -81,6 +68,7 @@ export const metadata: Metadata = {
 const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
+  "@id": `${siteUrl}/#organization`,
   name: site.name,
   url: siteUrl,
   logo: `${siteUrl}/logo.png`,
@@ -90,51 +78,14 @@ const organizationJsonLd = {
   sameAs: [site.socials.linkedin],
 };
 
-const localBusinessJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  "@id": `${siteUrl}/#localbusiness`,
-  name: site.name,
-  description: site.description,
-  url: siteUrl,
-  telephone: "+91-7511134447",
-  email: site.email,
-  foundingDate: String(site.founded),
-  priceRange: "$$",
-  image: `${siteUrl}/logo.png`,
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "Door No. 24/276, Alfas Complex, Near CUSAT, Cochin University Road",
-    addressLocality: "Kalamassery, Ernakulam",
-    addressRegion: "Kerala",
-    postalCode: "682022",
-    addressCountry: "IN",
-  },
-  geo: { "@type": "GeoCoordinates", latitude: 10.0506, longitude: 76.3215 },
-  areaServed: [
-    { "@type": "State", name: "Kerala" },
-    { "@type": "State", name: "Karnataka" },
-    { "@type": "State", name: "Tamil Nadu" },
-  ],
-  openingHoursSpecification: [
-    {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-      opens: "09:00",
-      closes: "18:00",
-    },
-  ],
-  contactPoint: [
-    { "@type": "ContactPoint", telephone: "+91-7511134447", contactType: "sales", areaServed: "IN", availableLanguage: ["English", "Malayalam", "Hindi"] },
-  ],
-};
-
 const websiteJsonLd = {
   "@context": "https://schema.org",
   "@type": "WebSite",
+  "@id": `${siteUrl}/#website`,
   name: site.name,
   url: siteUrl,
   inLanguage: "en-IN",
+  publisher: { "@id": `${siteUrl}/#organization` },
 };
 
 export default function RootLayout({
@@ -144,28 +95,26 @@ export default function RootLayout({
 }) {
   return (
     <html
-      lang="en"
+      lang="en-IN"
       suppressHydrationWarning
       className={`${display.variable} ${body.variable} ${mono.variable}`}
     >
       <body className="min-h-screen bg-[var(--bg)]">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }} />
-        <ThemeProvider>
-          <ThreeBackground />
-          <div className="relative z-10">
-            <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-[var(--accent)] focus:px-4 focus:py-2 focus:text-white">
-              Skip to content
-            </a>
-            <ScrollProgress />
-            <Navbar />
-            <Breadcrumbs />
-            <main id="main-content">{children}</main>
-            <Footer />
-            <WhatsAppFloat />
-          </div>
-        </ThemeProvider>
+        <ThreeBackground />
+        <div className="relative z-10">
+          <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-[var(--accent)] focus:px-4 focus:py-2 focus:text-white">
+            Skip to content
+          </a>
+          <ScrollProgress />
+          <Navbar />
+          <Breadcrumbs />
+          <main id="main-content">{children}</main>
+          <Footer />
+          <WhatsAppFloat />
+        </div>
+        <Analytics />
       </body>
     </html>
   );

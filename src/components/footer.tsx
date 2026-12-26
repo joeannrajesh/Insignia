@@ -3,6 +3,7 @@ import Image from "next/image";
 import { site, navLinks, services } from "@/lib/site";
 import { Phone, Mail, MapPin, ArrowUpRight, MessageCircle } from "lucide-react";
 import { Reveal } from "@/components/motion";
+import { TrackedLink } from "@/components/tracked-link";
 
 export default function Footer() {
   return (
@@ -17,6 +18,7 @@ export default function Footer() {
                   alt="Insignia Inventive Solutions"
                   width={40}
                   height={40}
+                  sizes="40px"
                   className="h-10 w-10 rounded-md object-contain"
                 />
                 <span className="flex flex-col leading-none">
@@ -33,6 +35,9 @@ export default function Footer() {
               </p>
               <p className="mt-4 font-mono text-[11px] uppercase tracking-wider text-[var(--muted)]">
                 Established 2016 · Kochi, Kerala
+              </p>
+              <p className="mt-2 text-xs text-[var(--muted)]">
+                Working hours: {site.hours}
               </p>
               <p className="mt-3 text-xs text-[var(--muted)]">
                 Serving Kochi, Kalamassery, Ernakulam, Thrissur, Valapad and projects across Kerala, Karnataka, and Tamil Nadu.
@@ -76,11 +81,11 @@ export default function Footer() {
               <ul className="mt-5 space-y-4">
                 <li className="flex items-start gap-3 text-sm text-[var(--muted)]">
                   <Phone size={16} className="mt-0.5 shrink-0 text-[var(--primary)]" />
-                  <a href={site.phoneHref} className="hover:text-[var(--text)]">{site.phone}</a>
+                  <TrackedLink href={site.phoneHref} className="hover:text-[var(--text)]">{site.phone}</TrackedLink>
                 </li>
                 <li className="flex items-start gap-3 text-sm text-[var(--muted)]">
                   <MessageCircle size={16} className="mt-0.5 shrink-0 text-[var(--primary)]" />
-                  <a href={site.whatsapp} target="_blank" rel="noreferrer" className="hover:text-[var(--text)]">WhatsApp</a>
+                  <TrackedLink href={site.whatsapp} params={{ location: "footer" }} className="hover:text-[var(--text)]">WhatsApp</TrackedLink>
                 </li>
                 <li className="flex items-start gap-3 text-sm text-[var(--muted)]">
                   <Mail size={16} className="mt-0.5 shrink-0 text-[var(--primary)]" />

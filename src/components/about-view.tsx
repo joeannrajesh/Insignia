@@ -48,7 +48,7 @@ export function AboutView() {
               We combine deep engineering expertise with strategic partnerships
               across global security and networking brands. Our turnkey execution
               approach covers everything from site study and system design to
-              installation, monitoring, maintenance, and nationwide support.
+              installation, monitoring, maintenance, and support across Kerala, Karnataka, and Tamil Nadu.
             </p>
             <p className="body-lg mt-4">
               Our operational presence includes Valapad, Thrissur, and our

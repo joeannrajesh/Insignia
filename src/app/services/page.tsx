@@ -1,18 +1,11 @@
 import { ServicesView } from "@/components/services-view";
 import type { Metadata } from "next";
+import { services } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Services",
   description:
     "IT infrastructure and ELV services in Kerala: CCTV surveillance, fire detection and suppression, access control, networking, ATM monitoring, intrusion alarms, communication systems, and building automation.",
-  keywords: [
-    "CCTV installation Kerala",
-    "fire detection suppression Kochi",
-    "access control biometrics Kerala",
-    "IT networking cabling Kochi",
-    "ATM monitoring solutions India",
-    "building management automation Kerala",
-  ],
   alternates: { canonical: "/services" },
   openGraph: { title: "Services | Insignia Inventive Solutions", url: "/services" },
 };
@@ -21,16 +14,21 @@ const servicesJsonLd = {
   "@context": "https://schema.org",
   "@type": "ItemList",
   name: "IT Infrastructure and ELV Services",
-  itemListElement: [
-    { "@type": "Service", name: "Surveillance & CCTV", areaServed: "Kerala, India" },
-    { "@type": "Service", name: "Fire Detection & Suppression", areaServed: "Kerala, India" },
-    { "@type": "Service", name: "Access Control & Biometrics", areaServed: "Kerala, India" },
-    { "@type": "Service", name: "IT Infrastructure & Networking", areaServed: "Kerala, India" },
-    { "@type": "Service", name: "Intelligent ATM Monitoring", areaServed: "Kerala, India" },
-    { "@type": "Service", name: "Intrusion & Burglar Alarms", areaServed: "Kerala, India" },
-    { "@type": "Service", name: "Communication Systems", areaServed: "Kerala, India" },
-    { "@type": "Service", name: "Building Management & Automation", areaServed: "Kerala, India" },
-  ],
+  itemListElement: services.map((s, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    item: {
+      "@type": "Service",
+      name: s.title,
+      description: s.description,
+      url: `https://insigniaonline.in/services/${s.slug}`,
+      areaServed: [
+        { "@type": "State", name: "Kerala" },
+        { "@type": "State", name: "Karnataka" },
+        { "@type": "State", name: "Tamil Nadu" },
+      ],
+    },
+  })),
 };
 
 export default function ServicesPage() {

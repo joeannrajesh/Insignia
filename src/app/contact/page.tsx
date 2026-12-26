@@ -5,7 +5,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Contact Insignia Inventive Solutions for CCTV, fire safety, access control, networking, and turnkey ELV projects across Kerala and India. Offices in Kochi and Thrissur.",
+    "Contact Insignia Inventive Solutions for CCTV, fire safety, access control, networking, and turnkey ELV projects across Kerala, Karnataka, and Tamil Nadu. Offices in Kochi and Thrissur.",
   alternates: { canonical: "/contact" },
   openGraph: { title: "Contact | Insignia Inventive Solutions", url: "/contact" },
 };

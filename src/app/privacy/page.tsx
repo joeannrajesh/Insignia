@@ -12,6 +12,9 @@ export default function PrivacyPage() {
   return (
     <>
       <PageHero eyebrow="Legal" title="Privacy Policy" description="How we collect, use, and protect information submitted through this website." />
+      <div className="container-wrap pt-8">
+        <p className="text-xs text-[var(--muted)]">Draft for owner review. Contact details and data-handling terms to be confirmed by the business owner.</p>
+      </div>
       <section className="section-pad">
         <div className="container-wrap max-w-3xl space-y-6 text-sm leading-relaxed text-[var(--muted)]">
           <p>
